@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Induction Energy Meter Simulation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="simulation-container">
+        <!-- Canvas for rendering physics simulation -->
+        <canvas id="simCanvas"></canvas>
+        
+        <!-- UI Dashboard Overlay -->
+        <div class="dashboard">
+            <header>
+                <h1>Induction Energy Meter</h1>
+                <p>Interactive Physics Engine</p>
+            </header>
+            
+            <!-- Controls -->
+            <div class="panel controls-panel">
+                <h2>Controls</h2>
+                <div class="control-group">
+                    <label for="voltageSlider">AC Supply Voltage (V): <span id="voltageVal">240</span></label>
+                    <input type="range" id="voltageSlider" min="0" max="240" step="1" value="240">
+                </div>
+                <div class="control-group">
+                    <label for="loadSlider">Connected Load (A): <span id="loadVal">10</span></label>
+                    <input type="range" id="loadSlider" min="0" max="50" step="0.5" value="10">
+                </div>
+                <div class="control-group">
+                    <label for="pfSlider">Power Factor (cos Φ): <span id="pfVal">0.8</span></label>
+                    <input type="range" id="pfSlider" min="0.1" max="1.0" step="0.01" value="0.8">
+                </div>
+            </div>
+
+            <!-- Telemetry HUD -->
+            <div class="panel telemetry-panel">
+                <h2>Live Telemetry</h2>
+                <div class="hud-grid">
+                    <div class="hud-item">
+                        <span class="hud-label">Voltage (RMS)</span>
+                        <span class="hud-value" id="hudVoltage">240 V</span>
+                    </div>
+                    <div class="hud-item">
+                        <span class="hud-label">Current (RMS)</span>
+                        <span class="hud-value" id="hudCurrent">10.0 A</span>
+                    </div>
+                    <div class="hud-item">
+                        <span class="hud-label">Active Power (P)</span>
+                        <span class="hud-value" id="hudPower">1920 W</span>
+                    </div>
+                    <div class="hud-item">
+                        <span class="hud-label">Disc Speed (N)</span>
+                        <span class="hud-value" id="hudSpeed">0 RPM</span>
+                    </div>
+                    <div class="hud-item full-width">
+                        <span class="hud-label">Energy Consumed</span>
+                        <span class="hud-value highlight" id="hudEnergy">0.00000 kWh</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel legend-panel">
+                <h2>Legend</h2>
+                <ul>
+                    <li><span class="color-box" style="background: #3b82f6;"></span> Voltage Coil (Shunt)</li>
+                    <li><span class="color-box" style="background: #ef4444;"></span> Current Coil (Series)</li>
+                    <li><span class="color-box" style="background: rgba(59, 130, 246, 0.5);"></span> Shunt Flux (Φp)</li>
+                    <li><span class="color-box" style="background: rgba(239, 68, 68, 0.5);"></span> Series Flux (Φs)</li>
+                    <li><span class="color-box" style="background: #10b981;"></span> Eddy Currents</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/physics.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
